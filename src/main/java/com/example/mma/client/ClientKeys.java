@@ -63,10 +63,13 @@ public final class ClientKeys {
         sendIfPressed(HEAVY_KICK, Move.HEAVY_KICK);
     }
 
-    private static void sendIfPressed(KeyMapping key, Move move) {
-        while (key.consumeClick()) {
-            LOGGER.info("[MMA] client sending strike {}", move);
-            PacketDistributor.sendToServer(new StrikePayload(move.ordinal()));
-        }
+   private static void sendIfPressed(KeyMapping key, Move move) {
+    while (key.consumeClick()) {
+        LOGGER.info("[MMA] client sending strike {}", move);
+
+        // Play the arm swing immediately on this client, so it feels responsive.
+        Minecraft.getInstance().player.swing(InteractionHand.MAIN_HAND);
+
+        PacketDistributor.sendToServer(new StrikePayload(move.ordinal()));
     }
 }
