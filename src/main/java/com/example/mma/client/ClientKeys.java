@@ -5,9 +5,9 @@ import com.example.mma.combat.Move;
 import com.example.mma.network.StrikePayload;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.logging.LogUtils;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.InteractionHand;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -64,13 +64,14 @@ public final class ClientKeys {
         sendIfPressed(HEAVY_KICK, Move.HEAVY_KICK);
     }
 
-   private static void sendIfPressed(KeyMapping key, Move move) {
-    while (key.consumeClick()) {
-        LOGGER.info("[MMA] client sending strike {}", move);
+    private static void sendIfPressed(KeyMapping key, Move move) {
+        while (key.consumeClick()) {
+            LOGGER.info("[MMA] client sending strike {}", move);
 
-        // Play the arm swing immediately on this client, so it feels responsive.
-        Minecraft.getInstance().player.swing(InteractionHand.MAIN_HAND);
+            // Play the arm swing immediately on this client so it feels responsive.
+            Minecraft.getInstance().player.swing(InteractionHand.MAIN_HAND);
 
-        PacketDistributor.sendToServer(new StrikePayload(move.ordinal()));
+            PacketDistributor.sendToServer(new StrikePayload(move.ordinal()));
+        }
     }
 }
