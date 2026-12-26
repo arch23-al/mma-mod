@@ -5,6 +5,7 @@ import com.example.mma.combat.Move;
 import com.example.mma.network.StrikePayload;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.logging.LogUtils;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
