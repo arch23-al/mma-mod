@@ -4,7 +4,7 @@ plugins {
 }
 
 version = mod_version
-group = 'dev.livingcompanion'
+group = mod_group_id
 base { archivesName = mod_id }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -16,7 +16,7 @@ neoForge {
         server { server(); programArgument '--nogui' }
     }
     mods {
-        livingcompanion { sourceSet sourceSets.main }
+        mma { sourceSet sourceSets.main }
     }
 }
 
